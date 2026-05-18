@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    # port 8080 is NOT exposed externally — nginx proxies internally
+    volumes:
+      - kasirku-data:/data
+    environment:
+      - DB_PATH=/data/kasirku.db
+      - JWT_SECRET=${JWT_SECRET:-kasirku-change-this-in-production}
+      - PORT=8080
+      - GIN_MODE=release
+      - TZ=Asia/Jakarta
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  kasirku-data:
+    driver: local

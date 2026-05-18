@@ -1,0 +1,127 @@
+/* ─── Google Fonts are loaded in index.html ─────────────────────────────── */
+
+:root {
+  /* Primary */
+  --color-brand:        #D97706;
+  --color-brand-light:  #FEF3C7;
+  --color-brand-dark:   #92400E;
+
+  /* Neutrals */
+  --color-bg:           #F9F7F4;
+  --color-surface:      #FFFFFF;
+  --color-border:       #E5E0D8;
+  --color-muted:        #9C8F7E;
+  --color-text:         #1C1917;
+  --color-text-sub:     #57534E;
+
+  /* Semantic */
+  --color-success:      #16A34A;
+  --color-success-bg:   #DCFCE7;
+  --color-danger:       #DC2626;
+  --color-danger-bg:    #FEE2E2;
+  --color-warning:      #D97706;
+  --color-info:         #0284C7;
+  --color-info-bg:      #E0F2FE;
+
+  /* Overlays */
+  --color-overlay:      rgba(28, 25, 23, 0.5);
+  --color-skeleton:     #EDE8E3;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   17px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  38px;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Spacing */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* Border Radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:    0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); font-size: var(--text-base); }
+a { text-decoration: none; color: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes slideDown{ from { opacity: 0; transform: translateY(-10px)} to { opacity: 1; transform: none } }
+@keyframes slideLeft{ from { opacity: 0; transform: translateX(40px) } to { opacity: 1; transform: none } }
+@keyframes spin     { to { transform: rotate(360deg) } }
+@keyframes cardPulse {
+  0%   { transform: scale(1.0) }
+  50%  { transform: scale(1.08) }
+  100% { transform: scale(1.0) }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-skeleton) 25%, #f5f0eb 50%, var(--color-skeleton) 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--radius-md);
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center }
+  100% { background-position:  200% center }
+}
